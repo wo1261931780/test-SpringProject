@@ -201,10 +201,7 @@
 		</dependency>
 		<!--JMS支持包，包括用于发送/接收JMS消息的辅助类-->
 		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>spring-jms</artifactId>
-			<version>6.1.12</version>
-		</dependency>
+		<!-- This archive contains no source code that uses Spring JMS. -->
 
 
 		<!--=============================================================================================-->
