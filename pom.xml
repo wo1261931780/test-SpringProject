@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.2.1</version>
+		<version>4.0.11</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>wo1261931780</groupId>
@@ -24,7 +24,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<lombok.version>1.18.48</lombok.version>
-		<spring-cloud.version>2026.0.1</spring-cloud.version>
+		<spring-cloud.version>2025.1.6</spring-cloud.version>
 		<spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
 		<spring-ai-alibaba.version>2.1.0.1</spring-ai-alibaba.version>
 	</properties>
@@ -369,8 +369,6 @@
 		<dependency>
 			<groupId>org.apache.kafka</groupId>
 			<artifactId>kafka-clients</artifactId>
-			<!-- 3.7和spring不兼容 -->
-			<version>4.4.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.kafka</groupId>
@@ -544,8 +542,6 @@
 		<dependency>
 			<groupId>com.zaxxer</groupId>
 			<artifactId>HikariCP</artifactId>
-			<!--<version>5.1.0</version>不兼容-->
-			<version>7.1.0</version>
 		</dependency>
 
 		<!--=============================================================================================-->
