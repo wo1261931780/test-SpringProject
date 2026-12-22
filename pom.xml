@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.13</version>
+		<version>4.2.1</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>wo1261931780</groupId>
@@ -23,8 +23,112 @@
 		<!--编码格式-->
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<lombok.version>1.18.46</lombok.version>
+		<lombok.version>1.18.48</lombok.version>
+		<spring-cloud.version>2026.0.1</spring-cloud.version>
+		<spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+		<spring-ai-alibaba.version>2.1.0.1</spring-ai-alibaba.version>
 	</properties>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.alibaba.cloud</groupId>
+				<artifactId>spring-cloud-alibaba-dependencies</artifactId>
+				<version>${spring-cloud-alibaba.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.alibaba.cloud.ai</groupId>
+				<artifactId>spring-ai-alibaba-bom</artifactId>
+				<version>${spring-ai-alibaba.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!-- Keep shared transitive libraries on one version across independent starters. -->
+			<dependency>
+				<groupId>com.google.guava</groupId>
+				<artifactId>guava</artifactId>
+				<version>33.8.0-jre</version>
+			</dependency>
+			<dependency>
+				<groupId>com.google.errorprone</groupId>
+				<artifactId>error_prone_annotations</artifactId>
+				<version>2.52.0</version>
+			</dependency>
+			<dependency>
+				<groupId>io.swagger.core.v3</groupId>
+				<artifactId>swagger-annotations-jakarta</artifactId>
+				<version>2.2.56</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-lang3</artifactId>
+				<version>3.22.0</version>
+			</dependency>
+			<dependency>
+				<groupId>commons-io</groupId>
+				<artifactId>commons-io</artifactId>
+				<version>2.19.0</version>
+			</dependency>
+			<dependency>
+				<groupId>org.jetbrains</groupId>
+				<artifactId>annotations</artifactId>
+				<version>26.1.0</version>
+			</dependency>
+			<dependency>
+				<groupId>com.alibaba.fastjson2</groupId>
+				<artifactId>fastjson2</artifactId>
+				<version>2.0.67</version>
+			</dependency>
+			<dependency>
+				<groupId>redis.clients.authentication</groupId>
+				<artifactId>redis-authx-core</artifactId>
+				<version>0.2.0</version>
+			</dependency>
+			<dependency>
+				<groupId>org.mybatis</groupId>
+				<artifactId>mybatis-spring</artifactId>
+				<version>4.1.0</version>
+			</dependency>
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-annotation</artifactId>
+				<version>3.5.19</version>
+			</dependency>
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-core</artifactId>
+				<version>3.5.19</version>
+			</dependency>
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-extension</artifactId>
+				<version>3.5.19</version>
+			</dependency>
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-spring</artifactId>
+				<version>3.5.19</version>
+			</dependency>
+			<dependency>
+				<groupId>com.baomidou</groupId>
+				<artifactId>mybatis-plus-spring-boot-autoconfigure</artifactId>
+				<version>3.5.19</version>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>2.23.1</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 	<dependencies>
 		<!--=============================================================================================-->
 		<!--下面两个配置基本地启动，后面的按需修改-->
@@ -32,7 +136,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--spring网络WEB-->
 		<!--使用SpringMVC构建Web，包括RESTful，应用程序。使用ApacheTomcat作为默认的嵌入式容器。-->
@@ -40,7 +143,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-			<version>3.5.3</version>
 			<!--<scope>test</scope>-->
 			<!--上面的scope表示作用范围-->
 			<!--在没有说明的情况下，scope默认就是compile-->
@@ -54,14 +156,12 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--SpringAspects将Spring与AspectJ整合在一起。-->
 		<!--AOP切面编程的依赖-->
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-aspects</artifactId>
-			<version>6.2.6</version>
 		</dependency>
 		<!--一开始是在springboot
 		context里面-->
@@ -69,7 +169,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-cache</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--SpringBoot
 		DevTools 开发人员工具-->
@@ -77,7 +176,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
-			<version>3.5.14</version>
 			<scope>runtime</scope>
 			<optional>true</optional>
 		</dependency>
@@ -86,7 +184,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-configuration-processor</artifactId>
-			<version>3.5.3</version>
 			<optional>true</optional>
 			<!--添加以后，可以避免自动装配报错-->
 		</dependency>
@@ -96,7 +193,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-actuator</artifactId>
-			<version>3.5.12</version>
 		</dependency>
 
 		<!--=============================================================================================-->
@@ -107,7 +203,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.40</version>
+			<version>${lombok.version}</version>
 			<optional>true</optional>
 			<scope>provided</scope>
 			<!--因为只是源代码中提供了对应的功能-->
@@ -117,14 +213,13 @@
 		<dependency>
 			<groupId>org.modelmapper</groupId>
 			<artifactId>modelmapper</artifactId>
-			<version>3.2.3</version>
+			<version>3.2.8</version>
 		</dependency>
 		<!--通过
 		AutoConfiguration 机制使得应用可以在启动时根据引入的类和配置，自动加载配置类（Configuration），从而在这些类中初始化所需的 Spring Bean。-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-autoconfigure</artifactId>
-			<version>3.5.15</version>
 		</dependency>
 		<!-- hutool -->
 		<!--字符串不为空的判断工具-->
@@ -137,14 +232,14 @@
 		<dependency>
 			<groupId>cn.hutool</groupId>
 			<artifactId>hutool-all</artifactId>
-			<version>5.8.37</version>
+			<version>5.8.48</version>
 		</dependency>
 		<!--阿里巴巴的Fastjson是一个用Java编写的JSON处理器（JSON解析器+JSON生成器）。-->
 		<!--多个依赖和dubbo冲突-->
 		<dependency>
 			<groupId>com.alibaba.fastjson2</groupId>
 			<artifactId>fastjson2</artifactId>
-			<version>2.0.57</version>
+			<version>2.0.67</version>
 		</dependency>
 		<!--标准
 		Java 库无法为核心类的操作提供足够的方法。Apache Commons Lang 提供了这些额外的方法。-->
@@ -155,7 +250,7 @@
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-lang3</artifactId>
-			<version>3.18.0</version>
+			<version>3.22.0</version>
 		</dependency>
 		<!--Guava是一种基于开源的Java库，Google
 		Guava源于2007年的"Google Collections Library"。-->
@@ -163,7 +258,7 @@
 		<dependency>
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
-			<version>33.4.8-jre</version>
+			<version>33.8.0-jre</version>
 		</dependency>
 		<!--=============================================================================================-->
 		<!--WEB-->
@@ -174,7 +269,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web-services</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--相比来说，jetty更加轻量，而且拓展性更强-->
 		<!--tomcat是apache的，而jetty是eclipse的-->
@@ -187,18 +281,16 @@
 
 		<!--JavaServlet是Java企业平台中的基础网络规范。开发人员可以使用ServletAPI构建Web应用程序，与请求/响应工作流进行交互。-->
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>javax.servlet-api</artifactId>
-			<version>4.0.1</version>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
 			<scope>provided</scope>
-			<!--必须把scope变成provide，否则会和tomcat发生冲突-->
+			<!--使用Spring Boot管理的Jakarta Servlet API-->
 		</dependency>
 		<!--spring的反应性网络WEB-->
 		<!--使用SpringWebFlux和Netty构建反应式Web应用。-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webflux</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--SpringSessionWEB-->
 		<!--为管理用户会话信息提供API和实现。-->
@@ -220,7 +312,7 @@
 		<dependency>
 			<groupId>org.glassfish.jersey.core</groupId>
 			<artifactId>jersey-client</artifactId>
-			<version>3.1.10</version>
+			<version>4.0.3</version>
 		</dependency>
 		<!--=============================================================================================-->
 		<!--MESSAGING-->
@@ -231,7 +323,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-amqp</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--Spring
 		for RabbitMQ 消息-->
@@ -239,7 +330,6 @@
 		<dependency>
 			<groupId>org.springframework.amqp</groupId>
 			<artifactId>spring-rabbit-test</artifactId>
-			<version>3.2.5</version>
 			<scope>test</scope>
 		</dependency>
 		<!--json的序列化依赖-->
@@ -257,14 +347,13 @@
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>2.22.3</version>
+			<version>2.23.1</version>
 		</dependency>
 
 		<!--JMS支持包，包括用于发送/接收JMS消息的辅助类-->
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-jms</artifactId>
-			<version>6.1.14</version>
 		</dependency>
 
 		<!--=============================================================================================-->
@@ -281,12 +370,11 @@
 			<groupId>org.apache.kafka</groupId>
 			<artifactId>kafka-clients</artifactId>
 			<!-- 3.7和spring不兼容 -->
-			<version>4.2.0</version>
+			<version>4.4.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.kafka</groupId>
 			<artifactId>spring-kafka</artifactId>
-			<version>3.3.16</version>
 		</dependency>
 		<!--Scala是一种运行在JVM上的一种编程语言(运行在JVM上的编程语言还有Groovy和Kotlin)，即最终都会编译成.class文件。-->
 		<!--Scala编程语言的特点：-->
@@ -299,7 +387,7 @@
 		<dependency>
 			<groupId>org.scala-lang</groupId>
 			<artifactId>scala-library</artifactId>
-			<version>2.13.16</version>
+			<version>3.10.1</version>
 		</dependency>
 		<!--=============================================================================================-->
 		<!--数据库和jdbc-->
@@ -312,7 +400,7 @@
 			<groupId>org.springframework.boot</groupId>
 			<!--spring操作数据库的包-->
 			<artifactId>spring-boot-starter-data-jdbc</artifactId>
-			<version>3.5.3</version>
+			<version>4.2.1</version>
 		</dependency>
 
 		<!--SpringData
@@ -322,7 +410,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-jdbc</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--MySQL
 		JDBC driver.驱动-->
@@ -330,7 +417,7 @@
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
-			<version>9.2.0</version>
+			<version>26.10.0</version>
 			<scope>runtime</scope>
 		</dependency>
 
@@ -342,20 +429,20 @@
 		<dependency>
 			<groupId>com.github.pagehelper</groupId>
 			<artifactId>pagehelper</artifactId>
-			<version>6.1.0</version>
+			<version>6.1.1</version>
 		</dependency>
 		<!--JSP标准标签库（JSTL）是一个JSP标签集合，它封装了JSP应用的通用核心功能。-->
 		<!--JSTL支持通用的、结构化的任务，比如迭代，条件判断，XML文档操作，国际化标签，SQL标签。除了这些，它还提供了一个框架来使用集成JSTL的自定义标签。-->
 		<dependency>
-			<groupId>jstl</groupId>
-			<artifactId>jstl</artifactId>
-			<version>1.1.2</version>
+			<groupId>jakarta.servlet.jsp.jstl</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+			<version>3.0.2</version>
 		</dependency>
 		<!--在JSP页面中使用的标记所组成的库。JSP容器推出时带有一个小型的、默认的标记库。-->
 		<dependency>
-			<groupId>taglibs</groupId>
-			<artifactId>standard</artifactId>
-			<version>1.1.2</version>
+			<groupId>org.glassfish.web</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl</artifactId>
+			<version>3.0.1</version>
 		</dependency>
 		<!--MyBatis框架SQL-->
 		<!--持久性框架，支持自定义SQL，存储过程和高级映射。MyBatis使用XML描述符或注解将对象与存储程序或SQL语句结合起来。-->
@@ -363,22 +450,22 @@
 		<!--没有配置，项目报错，启动失败-->
 		<dependency>
 			<groupId>com.baomidou</groupId>
-			<artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-			<version>3.5.7</version>
+			<artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+			<version>3.5.19</version>
 		</dependency>
 		<!-- mybatis-plus 多数据源 -->
 		<!--目前，多数项目会有多数据源的要求，或者是主从部署的要求，所以我们还需要引入mybatis-plus
 		关于多数据源的依赖：-->
 		<dependency>
 			<groupId>com.baomidou</groupId>
-			<artifactId>dynamic-datasource-spring-boot-starter</artifactId>
-			<version>4.3.1</version>
+			<artifactId>dynamic-datasource-spring-boot4-starter</artifactId>
+			<version>4.6.0</version>
 		</dependency>
 		<!--mybatis-plus的代码生成器-->
 		<dependency>
 			<groupId>com.baomidou</groupId>
 			<artifactId>mybatis-plus-generator</artifactId>
-			<version>3.5.7</version>
+			<version>3.5.19</version>
 		</dependency>
 
 		<!--生成器对应的模板技术-->
@@ -389,7 +476,7 @@
 		<dependency>
 			<groupId>org.apache.velocity</groupId>
 			<artifactId>velocity-engine-core</artifactId>
-			<version>2.4.1</version>
+			<version>2.5</version>
 		</dependency>
 		<!--mybatis-plus-generator-ui可视化工具-->
 		<!--提供交互式的WebUI用于生成兼容mybatis-plus框架的相关功能代码，-->
@@ -403,7 +490,7 @@
 		<dependency>
 			<groupId>com.github.davidfantasy</groupId>
 			<artifactId>mybatis-plus-generator-ui</artifactId>
-			<version>2.0.5</version>
+			<version>2.1.0</version>
 			<scope>test</scope>
 		</dependency>
 
@@ -419,14 +506,14 @@
 		Mybatis-Plus 的 5~10+ 倍。-->
 		<dependency>
 			<groupId>com.mybatis-flex</groupId>
-			<artifactId>mybatis-flex-spring-boot3-starter</artifactId>
-			<version>1.10.9</version>
+			<artifactId>mybatis-flex-spring-boot4-starter</artifactId>
+			<version>1.11.8</version>
 		</dependency>
 		<!--Mybatis-flex的apt依赖-->
 		<dependency>
 			<groupId>com.mybatis-flex</groupId>
 			<artifactId>mybatis-flex-processor</artifactId>
-			<version>1.10.9</version>
+			<version>1.11.8</version>
 			<scope>provided</scope>
 		</dependency>
 		<!--=============================================================================================-->
@@ -436,16 +523,16 @@
 		<!--没有配置，项目报错，启动失败-->
 		<dependency>
 			<!--c3p0是一个连接池对象-->
-			<groupId>c3p0</groupId>
+			<groupId>com.mchange</groupId>
 			<artifactId>c3p0</artifactId>
-			<version>0.9.0</version>
+			<version>0.15.1</version>
 		</dependency>
 
 		<!--阿里巴巴德鲁伊连接池-->
 		<dependency>
 			<groupId>com.alibaba</groupId>
-			<artifactId>druid-spring-boot-starter</artifactId>
-			<version>1.2.24</version>
+			<artifactId>druid-spring-boot-4-starter</artifactId>
+			<version>1.2.28</version>
 		</dependency>
 
 		<!--HikariCP是一个高性能的
@@ -458,7 +545,7 @@
 			<groupId>com.zaxxer</groupId>
 			<artifactId>HikariCP</artifactId>
 			<!--<version>5.1.0</version>不兼容-->
-			<version>6.3.0</version>
+			<version>7.1.0</version>
 		</dependency>
 
 		<!--=============================================================================================-->
@@ -468,7 +555,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-redis</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<!--用来连接，操作redis-->
 		<!--ApacheCommons对象池库。-->
@@ -477,7 +563,7 @@
 		<dependency>
 			<groupId>redis.clients</groupId>
 			<artifactId>jedis</artifactId>
-			<version>6.0.0</version>
+			<version>8.1.0</version>
 		</dependency>
 
 
@@ -495,7 +581,17 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
-			<version>3.5.3</version>
+			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>com.vaadin.external.google</groupId>
+					<artifactId>android-json</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
 			<scope>test</scope>
 		</dependency>
 
@@ -504,7 +600,6 @@
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-test</artifactId>
-			<version>6.2.6</version>
 		</dependency>
 
 		<!--=============================================================================================-->
@@ -515,19 +610,16 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
-			<version>3.5.3</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-test</artifactId>
-			<version>6.4.5</version>
 			<scope>test</scope>
 		</dependency>
 		<!--设置权限，和jsp相关？暂时注掉-->
 		<dependency>
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-taglibs</artifactId>
-			<version>6.3.1</version>
 		</dependency>
 		<!--特殊依赖，但是保留会报错，有安全问题，暂时注掉-->
 		<!--kaptcha是一个很有用的验证码生成工具。有了它，你能够生成各种样式的验证码，由于它是可配置的。-->
@@ -546,14 +638,14 @@
 		<dependency>
 			<groupId>org.apache.dubbo</groupId>
 			<artifactId>dubbo</artifactId>
-			<version>3.3.4</version>
+			<version>3.3.8</version>
 		</dependency>
 		<!--zookeeper是一个为分布式应用提供一致性服务的软件，提供的功能包括：配置维护、域名服务、分布式同步、组服务等。-->
 		<!--没有配置，项目报错，启动失败-->
 		<dependency>
 			<groupId>org.apache.zookeeper</groupId>
 			<artifactId>zookeeper</artifactId>
-			<version>3.9.5</version>
+			<version>3.10.0</version>
 		</dependency>
 
 		<!--=============================================================================================-->
@@ -571,18 +663,18 @@
 		<dependency>
 			<groupId>org.quartz-scheduler</groupId>
 			<artifactId>quartz</artifactId>
-			<version>2.5.0</version>
+			<version>2.5.2</version>
 		</dependency>
 		<dependency>
 			<groupId>org.quartz-scheduler</groupId>
 			<artifactId>quartz-jobs</artifactId>
-			<version>2.5.0</version>
+			<version>2.5.2</version>
 		</dependency>
 		<!--存储服务-->
 		<dependency>
 			<groupId>com.qiniu</groupId>
 			<artifactId>qiniu-java-sdk</artifactId>
-			<version>7.18.0</version>
+			<version>7.19.0</version>
 		</dependency>
 
 		<!--=============================================================================================-->
@@ -592,29 +684,18 @@
 		<!--没有配置，项目报错，启动失败-->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-starter-gateway</artifactId>
-			<version>4.1.4</version>
+			<artifactId>spring-cloud-starter-gateway-server-webmvc</artifactId>
 		</dependency>
 		<!-- nacos依赖 -->
 		<!--cloud版本不匹配，项目报错，启动失败-->
 		<dependency>
 			<groupId>com.alibaba.cloud</groupId>
 			<artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-			<version>2.2.11</version>
-		</dependency>
-		<!--nacos的管理依赖-->
-		<dependency>
-			<groupId>com.alibaba.cloud</groupId>
-			<artifactId>spring-cloud-alibaba-dependencies</artifactId>
-			<version>2021.1</version>
-			<type>pom</type>
-			<scope>import</scope>
 		</dependency>
 		<!-- nacos配置文件管理依赖，读取bootstrap的 -->
 		<dependency>
 			<groupId>com.alibaba.cloud</groupId>
 			<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
-			<version>2021.1</version>
 		</dependency>
 
 		<!--其实有了nacos，就不需要eureka了-->
@@ -646,7 +727,7 @@
 			<groupId>io.github.openfeign</groupId>
 			<artifactId>feign-httpclient</artifactId>
 			<!--<version>13.1</version>-->
-			<version>13.5</version>
+			<version>13.19</version>
 			<!--这里是不需要写版本的，因为已经被Spring管理起来了-->
 		</dependency>
 		<!--一方面NetflixRibbon停止更新，Spring
@@ -663,7 +744,6 @@
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-loadbalancer</artifactId>
-			<version>4.2.1</version>
 			<!--4.0.4版本会出现依赖冲突，以国内的阿里巴巴为主-->
 		</dependency>
 
@@ -711,9 +791,9 @@
 		<!--详细Demo请参考knife4j-spring-boot3-demo-->
 		<!--访问Knife4j的文档地址：http://ip:port/doc.html即可查看文档-->
 		<dependency>
-			<groupId>com.github.xiaoymin</groupId>
-			<artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-			<version>4.5.0</version>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.3.0</version>
 		</dependency>
 
 		<!--swagger文档-->
@@ -754,7 +834,7 @@
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
-			<version>4.32.0</version>
+			<version>4.55.0</version>
 		</dependency>
 		<!--FreeMarker是一款模板引擎：即一种基于模板和要改变的数据，并用来生成输出文本(HTML网页，电子邮件，配置文件，源代码等)的通用工具。-->
 		<!--它不是面向最终用户的，而是一个Java类库，是一款程序员可以嵌入他们所开发产品的组件。-->
@@ -811,13 +891,13 @@
 		ChatClient Bean 注入就可以实现与模型聊天了。 -->
 		<dependency>
 			<groupId>com.alibaba.cloud.ai</groupId>
-			<artifactId>spring-ai-alibaba-starter</artifactId>
-			<version>1.0.0-M6.1</version>
+			<artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
+			<version>${spring-ai-alibaba.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>cn.idev.excel</groupId>
 			<artifactId>fastexcel</artifactId>
-			<version>1.2.0</version>
+			<version>1.3.0</version>
 		</dependency>
 	</dependencies>
 
@@ -842,6 +922,25 @@
 		<!--DEVELOPER_TOOLS-->
 		<!--=============================================================================================-->
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<version>3.6.2</version>
+				<executions>
+					<execution>
+						<id>check-dependency-convergence</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<dependencyConvergence />
+							</rules>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 			<!--GraalVM本地支持开发者工具-->
 			<!--支持使用GraalVM本地图像编译器将Spring应用程序编译为本地可执行文件。-->
 			<!--	<plugin>-->
@@ -872,7 +971,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.3.0</version>
+				<version>3.5.0</version>
 				<!--添加这个插件以后，我们就可以直接使用pom中的配置文件-->
 				<!--接着，其它地方就可以解析这里的配置参数-->
 				<configuration>
@@ -884,7 +983,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.11.0</version>
+				<version>3.16.0</version>
 				<configuration>
 					<source>${maven.compiler.source}</source>
 					<target>${maven.compiler.target}</target>
@@ -895,6 +994,18 @@
 					<!--	<artifactId>mybatis-flex-processor</artifactId>-->
 					<!--	<version>1.7.5</version>-->
 					<!--</path>-->
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+						<path>
+							<groupId>com.mybatis-flex</groupId>
+							<artifactId>mybatis-flex-processor</artifactId>
+							<version>1.11.8</version>
+						</path>
+					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
 			<!--注掉下面的配置，否则maven：install报错-->
@@ -967,7 +1078,7 @@
 		</repository>
 		-->
 		<!-- 注意：由于 spring-ai 相关依赖包还没有发布到中央仓库，如出现 spring-ai-core 等相关依赖解析问题，请在您项目的 pom.xml
-		依赖中加入如下仓库配置。 
+		依赖中加入如下仓库配置。
 		<repository>
 			<id>spring-milestones</id>
 			<name>Spring Milestones</name>
