@@ -19,6 +19,17 @@ spring:
           driver-class-name: org.h2.Driver
           druid:
             validation-query: SELECT 1
+  security:
+    user:
+      name: test-user
+      password: test-only-password
   ai:
     dashscope:
       api-key: test-only-api-key
+
+management:
+  health:
+    rabbit:
+      enabled: false
+    redis:
+      enabled: false

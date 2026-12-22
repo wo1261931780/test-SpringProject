@@ -1,7 +1,8 @@
 package wo1261931780.testSpringProject.welcome;
 
 
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 public class WelcomeMessage {
-	@GetMapping("/")
+	@RequestMapping(path = "/", method = RequestMethod.GET)
 	public String banner() {
 		String welcomeMessage = "welcome to my open source project!!!";
 		String projectAddress = "\t --- https://github.com/wo1261931780/testSpringProject";
