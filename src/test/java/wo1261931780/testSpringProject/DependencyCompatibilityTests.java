@@ -5,6 +5,10 @@ import org.beetl.core.Configuration;
 import org.beetl.core.GroupTemplate;
 import org.beetl.core.Template;
 import org.beetl.core.resource.StringTemplateResourceLoader;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.template.st.StTemplateRenderer;
 
@@ -47,6 +51,20 @@ class DependencyCompatibilityTests {
             assertEquals("Hello Beetl!", rendered.trim());
         } finally {
             group.close();
+        }
+    }
+
+    @Test
+    void poiOoxmlRoundTripWithManagedVersion() throws Exception {
+        byte[] bytes;
+        try (XSSFWorkbook workbook = new XSSFWorkbook()) {
+            workbook.createSheet("deps").createRow(0).createCell(0).setCellValue("poi-ok");
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            workbook.write(out);
+            bytes = out.toByteArray();
+        }
+        try (var readBack = WorkbookFactory.create(new ByteArrayInputStream(bytes))) {
+            assertEquals("poi-ok", readBack.getSheetAt(0).getRow(0).getCell(0).getStringCellValue());
         }
     }
 }
