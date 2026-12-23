@@ -1,7 +1,7 @@
 # 🎓 test-SpringProject - Spring项目测试
 
-![Java](https://img.shields.io/badge/Java-17+-orange?logo=java)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?logo=springboot)
+![Java](https://img.shields.io/badge/Java-25-orange?logo=java)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-brightgreen?logo=springboot)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)
 
 ## 📖 项目简介
