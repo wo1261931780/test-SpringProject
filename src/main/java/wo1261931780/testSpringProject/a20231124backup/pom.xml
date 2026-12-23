@@ -200,7 +200,6 @@
 			<version>2.13.15</version>
 		</dependency>
 		<!--JMS支持包，包括用于发送/接收JMS消息的辅助类-->
-		<dependency>
 		<!-- This archive contains no source code that uses Spring JMS. -->
 
 
@@ -522,7 +521,7 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-autoconfigure</artifactId>
-			<version>3.5.15</version>
+			<version>4.2.1</version>
 		</dependency>
 	</dependencies>
 
